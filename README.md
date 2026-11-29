@@ -1,13 +1,14 @@
-linux-t2 - Under New Management!
+linux-t2
 ========
 
 Arch Linux package for Linux kernel with bleeding edge T2 Mac support.
-Now under new management, with 100% more manga and weebness!
+
+Political messages have been removed from the kernel localversion variable, but the rest of the code is preserved.
 
 To build yourself:
 
 ```sh
-git clone https://github.com/NoaHimesaka1873/linux-t2-arch
+git clone https://github.com/benjaminhays/linux-t2-arch
 cd linux-t2-arch
 makepkg -si
 ```

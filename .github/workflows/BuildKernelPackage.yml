@@ -15,9 +15,9 @@ jobs:
         sudo rm -rf /usr/share/dotnet
         sudo rm -rf /usr/local/lib/android
         sudo rm -rf /opt/ghc
-        BUILDUSER=renakoamaori
-        BUILDGROUP=quintet
-        HOSTNAME=There-s-No-Freaking-Way-I-ll-Be-Your-Lover-Unless
+        BUILDUSER=knownunknowns
+        BUILDGROUP=knownunknowns
+        HOSTNAME=saceur
         cat << EOF > entrypoint.sh
         cd /build
         groupadd -r $BUILDGROUP
@@ -36,7 +36,7 @@ jobs:
       if: ${{ !contains(github.event.head_commit.message, '[no build]') }}
       run: |
         sudo chown -R $USER:$USER .
-    
+
     - name: Print sha512sums
       if: ${{ !contains(github.event.head_commit.message, '[no build]') }}
       run: sha512sum *.pkg.tar.*
@@ -47,7 +47,7 @@ jobs:
       with:
         name: built-packages
         path: ${{ github.workspace }}/*.pkg.tar.*
-        
+
     - name: Create Tag
       if: ${{ !contains(github.event.head_commit.message, '[no rel]') && !contains(github.event.head_commit.message, '[no build]') && github.event_name != 'pull_request' }}
       id: create_tag
@@ -67,40 +67,6 @@ jobs:
          draft: ${{ contains(github.event.head_commit.message, '[draft]') }}
          prerelease: ${{ contains(github.event.head_commit.message, '[prerel]') }}
          body: |
-           This release features Renako Amaori from There's No Freaking Way I'll Be Your Lover! Unless..., celebrating announcement of anime adaptation!
-           Every major release will feature new anime/manga and minor releases will have different characters!
-           Install packages with `sudo pacman -U <file>`, you can use urls or file paths.
+           This release features a removal of non-professional elements from build artifacts.
       env:
          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
-    - name: Tailscale
-      if: ${{ !contains(github.event.head_commit.message, '[no rel]') && !contains(github.event.head_commit.message, '[no build]') && github.event_name != 'pull_request' }}
-      uses: tailscale/github-action@v4
-      with:
-        oauth-client-id: ${{ secrets.TS_OAUTH_CLIENT_ID }}
-        audience: ${{ secrets.TS_AUDIENCE }}
-        tags: tag:ci
-        version: latest
-
-    - name: Upload and Update Repo
-      if: ${{ !contains(github.event.head_commit.message, '[no rel]') && !contains(github.event.head_commit.message, '[no build]') && github.event_name != 'pull_request' }}
-      env:
-        SSH_HOST: ${{ secrets.SSH_HOST }}
-        SSH_USER: ${{ secrets.SSH_USER }}
-        SSH_KEY: ${{ secrets.SSH_KEY }}
-        REMOTE_DIR: ${{ secrets.REMOTE_DIR }}
-        REPO_NAME: ${{ secrets.REPO_NAME }}
-      run: |
-        source PKGBUILD
-        # Setup SSH
-        mkdir -p ~/.ssh
-        echo "$SSH_KEY" > ~/.ssh/id_ed25519
-        chmod 600 ~/.ssh/id_ed25519
-        ssh-keyscan -H $SSH_HOST >> ~/.ssh/known_hosts
-
-        # Upload Packages
-        PKG_FILES="${pkgbase}*-${pkgver}-${pkgrel}-x86_64.pkg.tar.zst"
-        scp -i ~/.ssh/id_ed25519 $PKG_FILES $SSH_USER@$SSH_HOST:$REMOTE_DIR/
-
-        # Update Repository
-        ssh -i ~/.ssh/id_ed25519 $SSH_USER@$SSH_HOST "cd $REMOTE_DIR && repo-add $REPO_NAME.db.tar.zst $PKG_FILES"

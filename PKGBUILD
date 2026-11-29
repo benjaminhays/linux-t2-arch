@@ -1,5 +1,5 @@
 # Maintainer: Noa Himesaka
-# Previous Maintainer: Redecorating
+# Previous Maintainers: Redecorating
 # Contributors: There are many, see `grep -h "From:" *.patch|sort|uniq -c`.
 #               Additionally, MrARM and Ronald Tschalär wrote apple-bce and
 #               apple-ibridge drivers, respectively.
@@ -49,8 +49,6 @@ options=(
 _srcname=linux-${pkgver%.*}
 _srctag=v${pkgver%.*}-${pkgver##*.}
 T2_PATCH_HASH=e401a6fd2c1ccb5e3ca4d5cdece6b4ec073fb902
-_anime=Watanare
-_slogan=Trans-Women-Are-Women
 source=(
   https://cdn.kernel.org/pub/linux/kernel/v${pkgver%%.*}.x/${_srcname}.tar.{xz,sign}
   $url/releases/download/$_srctag/linux-$_srctag.patch.zst{,.sig}
@@ -85,7 +83,6 @@ prepare() {
   cd $_srcname
 
   echo "Setting version..."
-  echo "-${_anime}-${_slogan}-T2" > localversion.10-codename
   echo "-$pkgrel" > localversion.20-pkgrel
   echo "${pkgbase#linux}" > localversion.30-pkgname
 
