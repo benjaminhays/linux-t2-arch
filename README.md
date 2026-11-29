@@ -3,8 +3,6 @@ linux-t2
 
 Arch Linux package for Linux kernel with bleeding edge T2 Mac support.
 
-Political messages have been removed from the kernel localversion variable, but the rest of the code is preserved.
-
 To build yourself:
 
 ```sh
