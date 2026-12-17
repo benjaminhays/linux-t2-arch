@@ -5,8 +5,8 @@
 #               apple-ibridge drivers, respectively.
 
 pkgbase=linux-t2
-pkgver=7.3.6.arch1
-pkgrel=3
+pkgver=7.3.9.arch1
+pkgrel=1
 pkgdesc='Linux for T2 Macs'
 url='https://github.com/archlinux/linux'
 arch=(
@@ -48,7 +48,7 @@ options=(
 )
 _srcname=linux-${pkgver%.*}
 _srctag=v${pkgver%.*}-${pkgver##*.}
-T2_PATCH_HASH=d4ff0372482316c744b4340f42bd464ab89d8dae
+T2_PATCH_HASH=53a07aa1d83fc2e4f7d748f2902ff66185324006
 source=(
   https://cdn.kernel.org/pub/linux/kernel/v${pkgver%%.*}.x/${_srcname}.tar.{xz,sign}
   $url/releases/download/$_srctag/linux-$_srctag.patch.zst{,.sig}
@@ -62,18 +62,18 @@ validpgpkeys=(
   647F28654894E3BD457199BE38DBBDC86092693E  # Greg Kroah-Hartman
   83BC8889351B5DEBBB68416EB8AC08600F108CDF  # Jan Alexander Steffens (heftig)
 )
-sha256sums=('8183d475a76a0faffa92d6cd500af421f589dfd0300a0f1060bb875e11d45723'
+sha256sums=('0b4e36affa68dcfe85fee4575e1760060fbf5d47b1794d63f9509c1a5dcc34ae'
             'SKIP'
-            'e76df8ca615ad71eb9cc214b8293202287a4efb1136098972a832d2ce72a02bf'
+            'c9cf57a470d6a2bd2151929e0f74e78364629221f567ee61b957f12134d64b2e'
             'SKIP'
-            '01ca2b12092207728dc6cc8fc8b8b0a6b14bdc13499a688563cbb5ca5a95d07a')
-sha256sums_x86_64=('4f1c75c66623f09b80c4adcafd998377fea51ae962c26e0a30656e3edd873069')
-b2sums=('78da05b71d4fb975d759e7e9f74917531fc06b0740cdf9eab69b1d7b838d6a0cc19a087a629bb41eb4ae77f9ca745cd309e4d90911e4b74347016a059b3fac02'
+            '45562ec60ad24435d9e6c20346a7c9de38a3b1ae0ee8a4e75c0abf4075ee7622')
+sha256sums_x86_64=('fb840cc8fc71666d5c8c65b194737d773e9b8a3667ea563ac713972c1c66205a')
+b2sums=('bbf6ef24a9c9b334dc8d2c8cbc58c804ba03a1dd925de5d8c23e9e7cc40d48496269da3b668b8e2be6d9ea92100d55e14c5feaa5ef81b4da6ff2cf6c9630a324'
         'SKIP'
-        '5ca895061b555f0561546525f1ab213fe27c1ba7e6a0bbe0f4c6bc7b135db707bd8162d47d107bf2ec862a09b34f970a3b151c6267540d3b20366e102e3421e7'
+        '541e2ef4fc3da2365a6b4cd5dbf920116abc17b33d0eeb6278d9f7068b47e3e3e0c96cca992a8a2dea364fa886a370ba87c117aa401838a7a7842a322c5969a3'
         'SKIP'
-        '489edfe88c6f1c97ab16464b074e26d4cbf2eadce15d1f7f071f2de298a554cea990569d52de7da8a3325720fdd9aacc5839aedb93e32bd27ebe36eea645ebc1')
-b2sums_x86_64=('717e22962ab421d31fed9e50f9c82e58dc749a76823fb540b8e4830b467aa8d38ace5121105d70d6c6ef317551bcf7b796cdc15e6c896df9d62225c320b77262')
+        '68aef8b9dbbe5bf1ef67f86743ef066733adfdcebb3d9ba0832468d5bd8d66593863cf5507758ce47477f98a7fd050c68c959bae2502c3198b85e5e7fe896f78')
+b2sums_x86_64=('7e7452ec5f232eea0bd2e85a9bfc6efa18829948e9bf0a44d1fbe3e4d2047bb31e309bbc91d18046abac8d6fdd09df09c7795520f93897eebbb0df78b5a18e69')
 
 # https://www.kernel.org/pub/linux/kernel/v7.x/sha256sums.asc
 
