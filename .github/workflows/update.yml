@@ -5,6 +5,11 @@ on:
     - cron: '0 */8 * * *'
   workflow_dispatch:
 
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+
 jobs:
   Mainline:
     runs-on: ubuntu-latest
@@ -29,7 +34,7 @@ jobs:
           EOF
 
           docker run -t -v $PWD:/build archlinux /bin/bash /build/entrypoint.sh
-          
+
           if test -e do_pr; then
             rm do_pr
             echo "publish=yes" >> $GITHUB_ENV
@@ -41,9 +46,30 @@ jobs:
           fi
       - name: Create PR
         if: ${{env.publish == 'yes'}}
+        id: cpr
         uses: peter-evans/create-pull-request@v7
         with:
           commit-message: ${{ env.pkgbase }} v${{ env.pkgver }}-${{ env.pkgrel }}
-          branch: auto-update/v${{ env.pkgver }}-${{ env.pkgrel }}
+          branch: auto-update/linux-t2
           delete-branch: true
           title: v${{env.pkgver}}-${{env.pkgrel}} Automatic update
+      - name: Close superseded update PRs
+        if: ${{ env.publish == 'yes' && steps.cpr.outputs.pull-request-number }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          KEEP: ${{ steps.cpr.outputs.pull-request-number }}
+        run: |
+          gh pr list --repo "$GITHUB_REPOSITORY" --state open --limit 100 \
+            --json number,headRefName \
+            --jq '.[] | select(.headRefName | startswith("auto-update/")) | select(.number != ('"$KEEP"')) | "\(.number) \(.headRefName)"' |
+          while read -r num branch; do
+            echo "Closing superseded PR #$num ($branch)"
+            gh pr close "$num" --repo "$GITHUB_REPOSITORY" --delete-branch
+          done
+      - name: Trigger build for PR branch
+        if: ${{ env.publish == 'yes' && steps.cpr.outputs.pull-request-number }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh workflow run BuildKernelPackage.yml --repo "$GITHUB_REPOSITORY" \
+            --ref "${{ steps.cpr.outputs.pull-request-branch }}"
